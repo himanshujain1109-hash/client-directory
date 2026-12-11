@@ -1,5 +1,3 @@
--- ClientHub — Fictional Seed Data (18 realistic synthetic client records)
--- Safe to run multiple times; skips records whose email already exists.
 
 INSERT INTO public.clients (
   first_name, last_name, email, phone, company_name, job_title, industry,
