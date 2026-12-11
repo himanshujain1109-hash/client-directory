@@ -1,4 +1,4 @@
-import { Database, Loader2, RotateCcw, ShieldCheck } from 'lucide-react';
+import { Database, Loader2, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { resetDemoClients } from '../../lib/api.ts';
 import type { DashboardStats } from '../../types/client.ts';
@@ -133,34 +133,6 @@ export function SettingsView({ stats, onDataReset }: SettingsViewProps) {
         )}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="flex items-start gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Validation & Security Safeguards
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600">
-              <li>
-                All create and update requests are validated on both client and server
-                with Zod schemas.
-              </li>
-              <li>
-                Case-insensitive duplicate email checks return HTTP 409 Conflict with
-                field-level guidance.
-              </li>
-              <li>
-                External website URLs are validated to permit only{' '}
-                <code className="font-mono text-xs text-slate-800">http:</code> and{' '}
-                <code className="font-mono text-xs text-slate-800">https:</code>{' '}
-                protocols.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
