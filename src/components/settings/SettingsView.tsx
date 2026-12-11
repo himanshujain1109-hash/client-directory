@@ -1,4 +1,4 @@
-import { Database, Loader2, RotateCcw, ShieldCheck } from 'lucide-react';
+import { Database, FileDown, Loader2, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { resetDemoClients } from '../../lib/api.ts';
 import type { DashboardStats } from '../../types/client.ts';
@@ -131,6 +131,32 @@ export function SettingsView({ stats, onDataReset }: SettingsViewProps) {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
+              <FileDown className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">
+                Project Presentation Deck
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Download the 14-slide PowerPoint presentation with embedded live website screenshots.
+              </p>
+            </div>
+          </div>
+          <a
+            href="/ClientHub_Presentation.pptx"
+            download="ClientHub_Presentation.pptx"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white hover:bg-indigo-700 whitespace-nowrap shrink-0"
+          >
+            <FileDown className="h-4 w-4" />
+            <span>Download PPTX</span>
+          </a>
+        </div>
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-6">
