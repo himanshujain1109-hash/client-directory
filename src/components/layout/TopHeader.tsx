@@ -42,7 +42,7 @@ export function TopHeader({
 
           <div className="min-w-0">
             <h1 className="truncate text-base font-semibold text-slate-900 sm:text-lg">
-              {pageTitle || 'Welcome back, Claire'}
+              {pageTitle || 'Welcome back, Himanshu'}
             </h1>
             <p className="hidden truncate text-xs text-slate-500 sm:block">
               {formatHeaderDate()}
@@ -89,15 +89,15 @@ export function TopHeader({
 
           {!avatarFailed ? (
             <img
-              src="/src/assets/images/avatar_admin_user_1796999169627.jpg"
-              alt="Claire Morrison profile"
+              src="/assets/aistudio/profile_image_8391fafb.jpeg"
+              alt="Himanshu Jain profile"
               referrerPolicy="no-referrer"
               onError={() => setAvatarFailed(true)}
               className="hidden sm:block h-9 w-9 shrink-0 rounded-full object-cover border border-slate-200"
             />
           ) : (
             <span className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
-              CM
+              HJ
             </span>
           )}
         </div>

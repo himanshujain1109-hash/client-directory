@@ -336,7 +336,7 @@ function ClientHubShell() {
 
   const headerTitle =
     route.view === 'dashboard'
-      ? 'Welcome back, Claire'
+      ? 'Welcome back, Himanshu'
       : route.view === 'clients'
         ? 'All Clients'
         : route.view === 'new-client'

@@ -1,6 +1,4 @@
 import { Router, type Request, type Response } from 'express';
-import fs from 'fs';
-import path from 'path';
 import { clientPayloadSchema, extractFieldErrors } from '../../src/lib/validations.ts';
 import {
   CLIENT_CATEGORIES,
@@ -222,13 +220,4 @@ apiRouter.post('/demo/reset', async (_req: Request, res: Response) => {
     const message = err instanceof Error ? err.message : 'Unable to reset demo data';
     res.status(400).json({ error: message });
   }
-});
-
-apiRouter.get('/presentation', (_req: Request, res: Response) => {
-  const pptPath = path.resolve(process.cwd(), 'docs', 'ClientHub_Presentation.pptx');
-  if (!fs.existsSync(pptPath)) {
-    res.status(404).json({ error: 'Presentation file not found' });
-    return;
-  }
-  res.download(pptPath, 'ClientHub_Presentation.pptx');
 });

@@ -132,20 +132,20 @@ export function Sidebar({
         <div className="flex items-center gap-3">
           {!avatarFailed ? (
             <img
-              src="/src/assets/images/avatar_admin_user_1796999169627.jpg"
-              alt="Claire Morrison"
+              src="/assets/aistudio/profile_image_8391fafb.jpeg"
+              alt="Himanshu Jain"
               referrerPolicy="no-referrer"
               onError={() => setAvatarFailed(true)}
               className="h-9 w-9 shrink-0 rounded-full object-cover border border-slate-200"
             />
           ) : (
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
-              CM
+              HJ
             </span>
           )}
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-slate-900">
-              Claire Morrison
+              Himanshu Jain
             </p>
             <p className="truncate text-xs text-slate-500">Operations Director</p>
           </div>
