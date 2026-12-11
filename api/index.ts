@@ -13,7 +13,7 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
 
 app.use(express.json({ limit: '1mb' }));
 
-// Mount on both /api and / so requests succeed whether Vercel preserves or strips the /api prefix.
+
 app.use('/api', apiRouter);
 app.use('/', apiRouter);
 
