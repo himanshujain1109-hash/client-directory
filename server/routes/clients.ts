@@ -16,6 +16,7 @@ import {
   getClientById,
   getDashboardStats,
   getStorageMode,
+  getSupabaseEnvStatus,
   isVercelEphemeralMode,
   listClients,
   resetDemoSeedData,
@@ -37,10 +38,13 @@ const ALLOWED_SORT_FIELDS: SortField[] = [
 export const apiRouter = Router();
 
 apiRouter.get('/health', (_req: Request, res: Response) => {
+  const envStatus = getSupabaseEnvStatus();
   res.json({
     ok: true,
     storageMode: getStorageMode(),
     isVercelEphemeral: isVercelEphemeralMode(),
+    hasSupabaseUrl: envStatus.hasUrl,
+    hasSupabaseKey: envStatus.hasKey,
     timestamp: new Date().toISOString(),
   });
 });

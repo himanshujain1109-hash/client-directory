@@ -120,8 +120,8 @@ This repository includes `vercel.json` and `api/index.ts` configured out-of-the-
 2. Vercel will automatically detect `vercel.json` (`buildCommand: "npm run build"`, `outputDirectory: "dist"`).
 3. Add these environment variables in **Vercel Project Settings -> Environment Variables**:
    - `SUPABASE_URL` (your Supabase project URL)
-   - `SUPABASE_SERVICE_ROLE_KEY` (your Supabase service-role key, kept strictly server-side)
+   - `SUPABASE_SECRET_KEY` or `SUPABASE_SERVICE_ROLE_KEY` (your Supabase secret / service-role key, kept strictly server-side)
    - `NEXT_PUBLIC_SUPABASE_URL` (optional reference URL)
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (optional anon key)
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (optional anon/publishable key)
 4. Trigger **Deploy** (or push to `main`). All `/api/*` endpoints run via `api/index.ts`, and SPA client routes (`/clients`, `/clients/new`, `/clients/:id`, `/settings`) rewrite cleanly to `index.html`.
 5. Note: If you deploy to Vercel without Supabase credentials configured, the serverless API falls back to temporary `/tmp` demo storage—configure Supabase for permanent cloud persistence.
